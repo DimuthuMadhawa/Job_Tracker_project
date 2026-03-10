@@ -1,0 +1,1912 @@
+/* ========================================
+   CSS RESET & NORMALIZATION FOR CROSS-BROWSER COMPATIBILITY
+   ======================================== */
+
+/* Box sizing reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Remove default margins and paddings */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+}
+
+/* Normalize line heights */
+html {
+  line-height: 1.15;
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+}
+
+/* Remove list styles */
+ul, ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Remove default button styles */
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  outline: inherit;
+}
+
+/* Consistent font rendering across browsers */
+body, input, textarea, select, button {
+  font-family: inherit;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Images */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Links */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Tables */
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* Form elements consistency */
+input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* ========================================
+   CSS Custom Properties (Variables)
+   ======================================== */
+
+/* Light mode (default) */
+:root {
+  --bg: #F0F4F8;
+  --surface: #FFFFFF;
+  --border: #E2E8F0;
+  --text: #1E293B;
+  --text-muted: #64748B;
+  --nav-bg: #2563EB;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+}
+
+/* Dark mode */
+[data-theme="dark"] {
+  --bg: #0F172A;
+  --surface: #1E293B;
+  --border: #334155;
+  --text: #F1F5F9;
+  --text-muted: #94A3B8;
+  --nav-bg: #1E293B;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* ========================================
+   Base Styles
+   ======================================== */
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* ========================================
+   Navigation
+   ======================================== */
+
+.navbar {
+  background-color: var(--nav-bg) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* ========================================
+   Cards
+   ======================================== */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.card-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+/* ========================================
+   Tables
+   ======================================== */
+
+.table {
+  color: var(--text);
+}
+
+.table-responsive {
+  border-radius: 0 0 14px 14px;
+  overflow: hidden;
+}
+
+[data-theme="dark"] .table-dark {
+  --bs-table-bg: #0F172A;
+}
+
+/* ========================================
+   Forms
+   ======================================== */
+
+.form-control,
+.form-select {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background: var(--surface);
+  color: var(--text);
+  border-color: #2563EB;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.form-label {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* ========================================
+   Buttons & Badges
+   ======================================== */
+
+.badge {
+  font-size: 0.82rem;
+  border-radius: 20px;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+}
+
+.btn-sm {
+  border-radius: 8px;
+  font-size: 0.875rem;
+  padding: 0.375rem 0.75rem;
+}
+
+.btn {
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+/* ========================================
+   Dark Mode Specific Overrides
+   ======================================== */
+
+[data-theme="dark"] .bg-white {
+  background: var(--surface) !important;
+}
+
+[data-theme="dark"] .text-muted {
+  color: var(--text-muted) !important;
+}
+
+[data-theme="dark"] .text-dark {
+  color: var(--text) !important;
+}
+
+[data-theme="dark"] .bg-light {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+}
+
+[data-theme="dark"] .list-group-item {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .dropdown-menu {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .dropdown-item {
+  color: var(--text);
+}
+
+[data-theme="dark"] .dropdown-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+}
+
+[data-theme="dark"] .modal-content {
+  background: var(--surface);
+  color: var(--text);
+}
+
+[data-theme="dark"] .modal-header,
+[data-theme="dark"] .modal-footer {
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .alert {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+[data-theme="dark"] .alert-success {
+  background: rgba(22, 163, 74, 0.2);
+  border-color: #16A34A;
+  color: #4ADE80;
+}
+
+[data-theme="dark"] .alert-danger {
+  background: rgba(220, 38, 38, 0.2);
+  border-color: #DC2626;
+  color: #F87171;
+}
+
+[data-theme="dark"] .alert-warning {
+  background: rgba(217, 119, 6, 0.2);
+  border-color: #D97706;
+  color: #FCD34D;
+}
+
+[data-theme="dark"] .alert-info {
+  background: rgba(37, 99, 235, 0.2);
+  border-color: #2563EB;
+  color: #60A5FA;
+}
+
+/* ========================================
+   NAVBAR - MOBILE RESPONSIVE ENHANCEMENTS
+   ======================================== */
+
+/* Navbar base styling */
+.navbar {
+  transition: all 0.3s ease;
+}
+
+/* Enhanced Sticky Header - Cross-browser Support */
+.sticky-top {
+  position: -webkit-sticky !important; /* Safari */
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1030 !important; /* Bootstrap's navbar z-index */
+  width: 100% !important;
+}
+
+/* Force sticky on navbar specifically */
+nav.sticky-top,
+.navbar.sticky-top {
+  position: -webkit-sticky !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1030 !important;
+}
+
+/* Smooth scroll for entire page */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Ensure body doesn't push sticky header */
+body {
+  padding-top: 0;
+  margin: 0;
+}
+
+/* Navbar shadow enhancement when sticky */
+.navbar.sticky-top {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Dark mode navbar shadow */
+[data-theme="dark"] .navbar.sticky-top {
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.5);
+}
+
+.navbar-brand {
+  white-space: nowrap;
+}
+
+/* Navbar toggler button styling */
+.navbar-toggler {
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.375rem;
+}
+
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.25);
+  outline: none;
+}
+
+.navbar-toggler-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* Ensure nav items are properly aligned on desktop */
+@media (min-width: 992px) {
+  .navbar-nav .nav-item {
+    margin-left: 0.25rem;
+    margin-right: 0.25rem;
+  }
+  
+  .navbar-nav .nav-item .btn {
+    white-space: nowrap;
+  }
+}
+
+/* Mobile navbar adjustments */
+@media (max-width: 991px) {
+  .navbar-collapse {
+    background: rgba(13, 110, 253, 0.95);
+    margin: 0.5rem -1rem 0 -1rem;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-top: 1rem !important;
+  }
+  
+  .navbar-nav {
+    width: 100%;
+  }
+  
+  .navbar-nav .nav-item {
+    width: 100%;
+    margin: 0.25rem 0;
+  }
+  
+  .navbar-nav .nav-item .btn {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0.5rem 1rem;
+  }
+  
+  .navbar-nav .nav-item .text-white {
+    width: 100%;
+    text-align: left;
+    display: block;
+    padding: 0.5rem 1rem;
+  }
+  
+  .navbar-brand {
+    font-size: 1.2rem;
+  }
+}
+
+/* ========================================
+   Utilities
+   ======================================== */
+
+.shadow-sm {
+  box-shadow: var(--shadow) !important;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar for webkit browsers */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Cross-browser scrollbar fallbacks (Edge/Firefox) */
+html {
+  -webkit-text-size-adjust: 100%; /* Prevent mobile zoom */
+  -ms-text-size-adjust: 100%;
+}
+
+/* For Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) var(--bg);
+}
+
+/* For legacy Edge / IE behavioral fallback */
+* {
+  -ms-overflow-style: auto; /* auto, none, -ms-autohiding-scrollbar */
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+
+@media (max-width: 768px) {
+  .card h2 {
+    font-size: 2rem;
+  }
+  
+  .navbar {
+    padding: 0.75rem 1rem !important;
+  }
+  
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* ========================================
+   Hero Section - Preserve gradient text in ALL modes
+   ======================================== */
+
+/* Hero section with gradient background should ALWAYS have white text */
+.bg-gradient h1,
+.bg-gradient h2,
+.bg-gradient h3 {
+  color: #FFFFFF !important;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.bg-gradient p,
+.bg-gradient .lead {
+  color: #FFFFFF !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.bg-gradient i {
+  color: #FFFFFF !important;
+}
+
+/* Alert inside hero section - BOTH light and dark mode */
+.bg-gradient .alert {
+  background-color: #FFF3CD !important;
+  border-color: #FFECB5 !important;
+  color: #856404 !important;
+}
+
+.bg-gradient .alert strong,
+.bg-gradient .alert i {
+  color: #856404 !important;
+}
+
+.bg-gradient .alert-link {
+  color: #0056B3 !important;
+  font-weight: bold !important;
+  text-decoration: underline !important;
+}
+
+.bg-gradient .alert-link:hover {
+  color: #004085 !important;
+}
+
+/* Dark mode - alert stays visible with same colors */
+[data-theme="dark"] .bg-gradient .alert {
+  background-color: #FFF3CD !important;
+  border-color: #FFECB5 !important;
+  color: #856404 !important;
+}
+
+[data-theme="dark"] .bg-gradient .alert strong,
+[data-theme="dark"] .bg-gradient .alert i {
+  color: #856404 !important;
+}
+
+[data-theme="dark"] .bg-gradient .alert-link {
+  color: #0056B3 !important;
+}
+
+/* ========================================
+   Job Cards - Ensure visibility in both modes
+   ======================================== */
+
+/* Light mode - default card text */
+.card .card-title {
+  color: #2563EB !important;
+}
+
+.card .card-text,
+.card .card-body p {
+  color: #1E293B !important;
+}
+
+.card h6 {
+  color: #64748B !important;
+}
+
+.card small {
+  color: #64748B !important;
+}
+
+.card strong {
+  color: #1E293B !important;
+}
+
+/* Dark mode - card text with good contrast */
+[data-theme="dark"] .card .card-title {
+  color: #60A5FA !important;
+}
+
+[data-theme="dark"] .card .card-text,
+[data-theme="dark"] .card .card-body p {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .card h6 {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .card small {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .card strong {
+  color: #F1F5F9 !important;
+}
+
+/* Icons in cards should be visible */
+[data-theme="dark"] .card i {
+  color: inherit !important;
+}
+
+/* Card header background should adapt */
+[data-theme="dark"] .card-header.bg-light {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+}
+
+/* ========================================
+   Additional Dark Mode Text Visibility Fixes
+   ======================================== */
+
+/* Ensure card content is always visible */
+[data-theme="dark"] .card-body,
+[data-theme="dark"] .card-body *:not(.badge):not(.btn):not(.text-primary):not(.text-success):not(.text-danger) {
+  color: var(--text) !important;
+}
+
+[data-theme="dark"] .card-title:not(.text-primary) {
+  color: #60A5FA !important;
+}
+
+[data-theme="dark"] .card-subtitle {
+  color: var(--text-muted) !important;
+}
+
+[data-theme="dark"] .card-text {
+  color: var(--text) !important;
+}
+
+/* Page headings and container text */
+[data-theme="dark"] .container h3,
+[data-theme="dark"] .container h4,
+[data-theme="dark"] .container h5 {
+  color: var(--text) !important;
+}
+
+/* Ensure icons next to headings are visible */
+[data-theme="dark"] .container h3 i,
+[data-theme="dark"] .container h4 i,
+[data-theme="dark"] .container h5 i {
+  color: #60A5FA !important;
+}
+
+/* Table improvements for dark mode */
+[data-theme="dark"] .table {
+  color: var(--text) !important;
+  --bs-table-bg: transparent;
+}
+
+[data-theme="dark"] .table thead {
+  color: var(--text) !important;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .table thead th {
+  color: var(--text) !important;
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .table tbody td {
+  color: var(--text) !important;
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .table tbody tr {
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .table-light {
+  --bs-table-bg: var(--surface);
+  --bs-table-color: var(--text);
+}
+
+[data-theme="dark"] .table-hover tbody tr:hover {
+  --bs-table-hover-bg: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* Small text elements */
+[data-theme="dark"] small {
+  color: var(--text-muted) !important;
+}
+
+/* Strong and bold text */
+[data-theme="dark"] strong,
+[data-theme="dark"] b {
+  color: var(--text) !important;
+}
+
+/* Links that aren't buttons */
+[data-theme="dark"] a:not(.btn):not(.nav-link):not(.navbar-brand) {
+  color: #60A5FA;
+}
+
+[data-theme="dark"] a:not(.btn):not(.nav-link):not(.navbar-brand):hover {
+  color: #93C5FD;
+}
+
+/* Breadcrumbs */
+[data-theme="dark"] .breadcrumb {
+  background: var(--surface);
+}
+
+[data-theme="dark"] .breadcrumb-item {
+  color: var(--text);
+}
+
+/* Pagination */
+[data-theme="dark"] .pagination .page-link {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+[data-theme="dark"] .pagination .page-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+}
+
+[data-theme="dark"] .pagination .page-item.active .page-link {
+  background: #2563EB;
+  border-color: #2563EB;
+  color: #FFFFFF;
+}
+
+/* Nav tabs */
+[data-theme="dark"] .nav-tabs {
+  border-bottom-color: var(--border);
+}
+
+[data-theme="dark"] .nav-tabs .nav-link {
+  color: var(--text);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .nav-tabs .nav-link:hover {
+  border-color: var(--border);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .nav-tabs .nav-link.active {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+  border-bottom-color: var(--surface);
+}
+
+/* Progress bars */
+[data-theme="dark"] .progress {
+  background: var(--surface);
+}
+
+/* Toast notifications */
+[data-theme="dark"] .toast {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+/* Footer */
+[data-theme="dark"] footer.bg-dark {
+  background: #0F172A !important;
+}
+
+/* ========================================
+   HERO SECTION - Animated Job Icons Background
+   ======================================== */
+
+/* Hero section with animated background */
+.hero-animated {
+  position: relative;
+  overflow: hidden;
+  min-height: 400px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Animated background pattern */
+.hero-animated::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    /* Job-related icons as CSS shapes */
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.1) 2px, transparent 2px),
+    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.08) 3px, transparent 3px),
+    radial-gradient(circle at 40% 70%, rgba(255, 255, 255, 0.12) 2px, transparent 2px),
+    radial-gradient(circle at 90% 60%, rgba(255, 255, 255, 0.09) 2px, transparent 2px),
+    radial-gradient(circle at 10% 80%, rgba(255, 255, 255, 0.11) 3px, transparent 3px),
+    radial-gradient(circle at 60% 15%, rgba(255, 255, 255, 0.1) 2px, transparent 2px);
+  background-size: 200% 200%;
+  animation: backgroundFloat 20s ease-in-out infinite;
+  opacity: 0.6;
+}
+
+/* Floating job icons (using Font Awesome icons) */
+.hero-animated::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='rgba(255,255,255,0.15)'%3E%3Cpath d='M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z'/%3E%3C/svg%3E");
+  background-size: 40px 40px;
+  background-repeat: repeat;
+  animation: iconsFloat 30s linear infinite;
+  opacity: 0.3;
+}
+
+/* Animation keyframes */
+@keyframes backgroundFloat {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+@keyframes iconsFloat {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    transform: translateY(-100px) rotate(360deg);
+  }
+}
+
+/* Floating job-related emojis/icons */
+.floating-icons {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.floating-icon {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0.2;
+  animation: float 20s infinite ease-in-out;
+}
+
+.floating-icon:nth-child(1) {
+  left: 10%;
+  top: 20%;
+  animation-delay: 0s;
+  animation-duration: 15s;
+}
+
+.floating-icon:nth-child(2) {
+  left: 85%;
+  top: 15%;
+  animation-delay: 2s;
+  animation-duration: 18s;
+}
+
+.floating-icon:nth-child(3) {
+  left: 25%;
+  top: 70%;
+  animation-delay: 4s;
+  animation-duration: 20s;
+}
+
+.floating-icon:nth-child(4) {
+  left: 70%;
+  top: 60%;
+  animation-delay: 1s;
+  animation-duration: 16s;
+}
+
+.floating-icon:nth-child(5) {
+  left: 50%;
+  top: 40%;
+  animation-delay: 3s;
+  animation-duration: 22s;
+}
+
+.floating-icon:nth-child(6) {
+  left: 15%;
+  top: 85%;
+  animation-delay: 5s;
+  animation-duration: 17s;
+}
+
+.floating-icon:nth-child(7) {
+  left: 90%;
+  top: 75%;
+  animation-delay: 2.5s;
+  animation-duration: 19s;
+}
+
+.floating-icon:nth-child(8) {
+  left: 40%;
+  top: 10%;
+  animation-delay: 1.5s;
+  animation-duration: 21s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0.2;
+  }
+  25% {
+    transform: translateY(-20px) translateX(10px) rotate(5deg);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-40px) translateX(-10px) rotate(-5deg);
+    opacity: 0.25;
+  }
+  75% {
+    transform: translateY(-20px) translateX(5px) rotate(3deg);
+    opacity: 0.3;
+  }
+}
+
+/* Hero content - ensure it's above the animated background */
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Enhance text visibility with backdrop */
+.hero-animated h1,
+.hero-animated h2,
+.hero-animated h3 {
+  text-shadow: 
+    2px 2px 8px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(0, 0, 0, 0.3);
+  position: relative;
+  z-index: 3;
+}
+
+.hero-animated p,
+.hero-animated .lead {
+  text-shadow: 
+    1px 1px 4px rgba(0, 0, 0, 0.4),
+    0 0 15px rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 3;
+}
+
+/* Pulse animation for icons */
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.2;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.35;
+  }
+}
+
+.floating-icon.pulse {
+  animation: pulse 3s infinite ease-in-out;
+}
+
+/* Gradient overlay for better text readability */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(102, 126, 234, 0.8) 0%,
+    rgba(118, 75, 162, 0.85) 100%
+  );
+  z-index: 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .floating-icon {
+    font-size: 1.5rem;
+  }
+  
+  .hero-animated {
+    min-height: 300px;
+  }
+}
+
+/* ========================================
+   MOBILE RESPONSIVE DESIGN - COMPREHENSIVE
+   ======================================== */
+
+/* Navbar Mobile Fixes - Applied to all screen sizes */
+.navbar-nav .nav-item {
+  list-style: none;
+}
+
+/* On larger screens, navbar items should be inline */
+@media (min-width: 992px) {
+  .navbar-nav .nav-item .btn {
+    width: auto !important;
+    margin: 0 0.25rem !important;
+  }
+  
+  .navbar-collapse {
+    margin-top: 0 !important;
+  }
+}
+
+/* Mobile devices (phones, portrait tablets) */
+@media (max-width: 991px) {
+  
+  /* Typography - Smaller on mobile */
+  h1 { font-size: 1.75rem !important; }
+  h2 { font-size: 1.5rem !important; }
+  h3 { font-size: 1.25rem !important; }
+  h4 { font-size: 1.1rem !important; }
+  h5 { font-size: 1rem !important; }
+  
+  /* Container padding */
+  .container {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+  
+  /* Cards - Full width with less padding */
+  .card {
+    margin-bottom: 1rem;
+    border-radius: 10px;
+  }
+  
+  .card-body {
+    padding: 1rem !important;
+  }
+  
+  /* Navbar - Better mobile menu (preserve sticky) */
+  .navbar {
+    padding: 0.5rem 1rem !important;
+  }
+  
+  /* Ensure sticky header works on mobile */
+  .navbar.sticky-top {
+    position: -webkit-sticky !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1030 !important;
+  }
+  
+  .navbar-brand {
+    font-size: 1.1rem !important;
+  }
+  
+  /* Mobile navbar - Full width items */
+  .navbar-collapse {
+    margin-top: 1rem;
+  }
+  
+  .navbar-nav {
+    width: 100%;
+  }
+  
+  .navbar-nav .nav-item {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+  
+  .navbar-nav .btn {
+    width: 100%;
+    text-align: left;
+    justify-content: flex-start;
+  }
+  
+  .navbar-nav .nav-item .text-white {
+    width: 100%;
+    text-align: left;
+  }
+  
+  /* Keep toggler button visible */
+  .navbar-toggler {
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    padding: 0.4rem 0.6rem;
+  }
+  
+  .navbar-toggler:focus {
+    box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.25);
+  }
+  
+  /* Buttons - Stack properly on mobile */
+  .btn:not(.navbar-toggler):not(.btn-group .btn) {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+  
+  /* Buttons in navbar - Full width */
+  .navbar-nav .btn {
+    width: 100%;
+    margin: 0.25rem 0;
+  }
+  
+  .btn-group .btn {
+    width: auto;
+  }
+  
+  /* Forms - Better spacing */
+  .form-control,
+  .form-select {
+    font-size: 16px; /* Prevents zoom on iOS */
+    margin-bottom: 0.75rem;
+  }
+  
+  .form-label {
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+  }
+  
+  /* Tables - Responsive scroll */
+  .table-responsive {
+    border-radius: 10px;
+    margin-bottom: 1rem;
+  }
+  
+  .table {
+    font-size: 0.85rem;
+  }
+  
+  .table thead th {
+    font-size: 0.8rem;
+    padding: 0.5rem !important;
+  }
+  
+  .table tbody td {
+    padding: 0.5rem !important;
+  }
+  
+  /* Statistics cards - Stack on mobile */
+  .row.g-3 > div[class*="col-"] {
+    margin-bottom: 0.75rem;
+  }
+  
+  /* Badges - Smaller on mobile */
+  .badge {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+  }
+  
+  /* Modals - Full screen on mobile */
+  .modal-dialog {
+    margin: 0.5rem;
+  }
+  
+  .modal-content {
+    border-radius: 10px;
+  }
+  
+  /* Footer - Stack columns */
+  footer .row > div {
+    text-align: center !important;
+    margin-bottom: 1.5rem;
+  }
+  
+  footer h5,
+  footer h6 {
+    font-size: 1rem;
+    margin-top: 1rem;
+  }
+  
+  /* Hero section - Adjust for mobile */
+  .hero-animated {
+    min-height: 250px !important;
+    padding: 2rem 1rem !important;
+  }
+  
+  .hero-content h1 {
+    font-size: 1.5rem !important;
+  }
+  
+  .hero-content p {
+    font-size: 0.95rem !important;
+  }
+  
+  /* Dashboard sidebar - Hide on mobile, show as offcanvas */
+  .sidebar {
+    position: relative;
+    width: 100% !important;
+    margin-bottom: 1rem;
+  }
+  
+  /* Search forms - Stack fields */
+  .row.g-3.mb-4 {
+    margin-bottom: 1rem !important;
+  }
+  
+  .row.g-3.mb-4 > div {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+  
+  /* Job cards - Better mobile layout */
+  .job-card {
+    margin-bottom: 1rem;
+  }
+  
+  .job-card .card-body {
+    padding: 1rem;
+  }
+  
+  /* Application status - Stack on mobile */
+  .d-flex.justify-content-between {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+  
+  .d-flex.justify-content-between > * {
+    margin-bottom: 0.5rem;
+  }
+  
+  /* Pagination - Smaller buttons */
+  .pagination .page-link {
+    padding: 0.375rem 0.625rem;
+    font-size: 0.875rem;
+  }
+  
+  /* Alert messages - Full width */
+  .alert {
+    font-size: 0.9rem;
+    padding: 0.75rem;
+  }
+  
+  /* Image containers - Responsive */
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+  
+  /* Hide text on small buttons */
+  .btn-sm span:not(.badge) {
+    display: none;
+  }
+  
+  /* Spacing utilities - Reduce on mobile */
+  .mb-4 { margin-bottom: 1rem !important; }
+  .mb-5 { margin-bottom: 1.5rem !important; }
+  .mt-4 { margin-top: 1rem !important; }
+  .mt-5 { margin-top: 1.5rem !important; }
+  .py-4 { padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
+  .py-5 { padding-top: 2rem !important; padding-bottom: 2rem !important; }
+}
+
+/* Medium screens (tablets, small laptops) */
+@media (max-width: 768px) {
+  
+  /* Even smaller typography */
+  h1 { font-size: 1.5rem !important; }
+  h2 { font-size: 1.25rem !important; }
+  h3 { font-size: 1.1rem !important; }
+  
+  /* Cards - More compact */
+  .card-body {
+    padding: 0.75rem !important;
+  }
+  
+  /* Tables - Hide less important columns */
+  .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Navbar brand - Even smaller */
+  .navbar-brand {
+    font-size: 1rem !important;
+  }
+  
+  .navbar-brand i {
+    font-size: 1rem;
+  }
+  
+  /* Statistics cards - More compact */
+  .card h2 {
+    font-size: 1.5rem !important;
+  }
+  
+  .card h3 {
+    font-size: 1rem !important;
+  }
+  
+  /* Footer - Even smaller text */
+  footer {
+    font-size: 0.85rem;
+  }
+  
+  footer h5,
+  footer h6 {
+    font-size: 0.95rem;
+  }
+}
+
+/* Tablets and small laptops (landscape tablets) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  
+  /* Slightly reduce typography */
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.75rem; }
+  
+  /* Container - Medium padding */
+  .container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  
+  /* Cards - Medium size */
+  .card-body {
+    padding: 1.25rem;
+  }
+  
+  /* Tables - Medium text */
+  .table {
+    font-size: 0.9rem;
+  }
+}
+
+/* Touch device improvements */
+@media (hover: none) and (pointer: coarse) {
+  
+  /* Larger tap targets for touch */
+  .btn {
+    min-height: 44px;
+    padding: 0.625rem 1rem;
+  }
+  
+  .nav-link {
+    padding: 0.75rem 1rem;
+  }
+  
+  .form-control,
+  .form-select {
+    min-height: 44px;
+  }
+  
+  /* Remove hover effects on touch devices */
+  .card:hover {
+    transform: none;
+  }
+  
+  .btn:hover {
+    transform: none;
+  }
+  
+  /* Larger checkbox and radio buttons */
+  .form-check-input {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+
+/* Landscape orientation adjustments */
+@media (max-width: 768px) and (orientation: landscape) {
+  
+  /* Reduce hero height in landscape */
+  .hero-animated {
+    min-height: 200px !important;
+  }
+  
+  /* Compact navbar (preserve sticky) */
+  .navbar {
+    padding: 0.25rem 1rem !important;
+  }
+  
+  /* Ensure sticky header works in landscape */
+  .navbar.sticky-top {
+    position: -webkit-sticky !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1030 !important;
+  }
+  
+  /* Reduce vertical spacing */
+  .mb-4 { margin-bottom: 0.75rem !important; }
+  .mt-4 { margin-top: 0.75rem !important; }
+}
+
+/* Print styles */
+@media print {
+  
+  /* Hide navigation and footer */
+  .navbar,
+  footer,
+  .btn,
+  .sidebar {
+    display: none !important;
+  }
+  
+  /* Expand content */
+  .container {
+    max-width: 100%;
+  }
+  
+  /* Ensure readable text */
+  body {
+    color: #000;
+    background: #fff;
+  }
+  
+  .card {
+    border: 1px solid #ddd;
+    box-shadow: none;
+  }
+  
+  /* Page breaks */
+  .card {
+    page-break-inside: avoid;
+  }
+}
+
+/* ========================================
+   Edge-specific tweaks (applies when .browser-edge is set on <html>)
+   ======================================== */
+
+/* Force hardware acceleration and proper rendering */
+.browser-edge * {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-perspective: 1000;
+  perspective: 1000;
+}
+
+/* Fix sticky navbar positioning */
+.browser-edge .navbar {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 1050 !important;
+  will-change: transform;
+}
+
+/* Ensure proper stacking context for hero sections */
+.browser-edge .hero-animated {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+}
+
+.browser-edge .hero-overlay {
+  z-index: 2 !important;
+  position: relative;
+}
+
+.browser-edge .hero-content {
+  z-index: 3 !important;
+  position: relative;
+}
+
+/* Fix animations and transforms */
+.browser-edge .floating-icons {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.browser-edge .floating-icon {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Fix card rendering */
+.browser-edge .card {
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08) !important;
+  transform: translateZ(0);
+}
+
+.browser-edge .card:hover {
+  transform: translateY(-2px) translateZ(0);
+}
+
+/* Fix flexbox and grid gaps */
+.browser-edge .row.g-3 {
+  gap: 0.75rem !important;
+}
+
+.browser-edge .d-flex.gap-2 {
+  gap: 0.5rem !important;
+}
+
+.browser-edge .d-flex.gap-3 {
+  gap: 1rem !important;
+}
+
+/* Fix table rendering */
+.browser-edge .table {
+  border-collapse: collapse !important;
+}
+
+.browser-edge .table-responsive {
+  -webkit-overflow-scrolling: touch;
+  overflow-x: auto;
+}
+
+/* Fix form elements */
+.browser-edge .form-control,
+.browser-edge .form-select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  border-radius: 0.375rem;
+}
+
+.browser-edge .form-control:focus,
+.browser-edge .form-select:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2) !important;
+}
+
+/* Fix button rendering */
+.browser-edge .btn {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  display: inline-block;
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* Fix transitions */
+.browser-edge * {
+  transition-timing-function: ease-in-out;
+}
+
+/* Fix backdrop filters and overlays */
+.browser-edge .modal-backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Ensure proper text rendering */
+.browser-edge {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Fix scrollbar appearance */
+.browser-edge ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.browser-edge ::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+.browser-edge ::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 5px;
+}
+
+.browser-edge ::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Fix Bootstrap components */
+.browser-edge .navbar-collapse {
+  flex-basis: auto;
+}
+
+.browser-edge .navbar-nav {
+  display: flex;
+  flex-direction: row;
+}
+
+/* Fix shadows and overlays */
+.browser-edge .shadow,
+.browser-edge .shadow-sm {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Force proper layer rendering */
+.browser-edge .container,
+.browser-edge .row,
+.browser-edge .col {
+  transform: translateZ(0);
+}
+
+/* Fix Bootstrap grid system */
+.browser-edge .row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: -0.75rem;
+  margin-left: -0.75rem;
+}
+
+.browser-edge [class*="col-"] {
+  position: relative;
+  width: 100%;
+  padding-right: 0.75rem;
+  padding-left: 0.75rem;
+}
+
+/* Fix z-index stacking issues */
+.browser-edge .sticky-top {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+/* Fix dark mode transitions */
+.browser-edge [data-theme="dark"] {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Additional font rendering fixes */
+.browser-edge h1,
+.browser-edge h2,
+.browser-edge h3,
+.browser-edge h4,
+.browser-edge h5,
+.browser-edge h6 {
+  font-weight: inherit;
+  line-height: 1.2;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fix badge rendering */
+.browser-edge .badge {
+  display: inline-block;
+  padding: 0.35em 0.65em;
+  font-size: 0.75em;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: baseline;
+  border-radius: 0.375rem;
+}
+
+/* Fix alert rendering */
+.browser-edge .alert {
+  position: relative;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+}
+/* ========================================
+   COMPREHENSIVE DARK MODE - ALL PAGES
+   Ensures all content is visible in dark mode
+   ======================================== */
+
+/* Body & page background */
+[data-theme="dark"] body {
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+/* ---- Sidebar (admin & user dashboards) ---- */
+[data-theme="dark"] .sidebar {
+  background-color: #1e293b !important;
+  color: var(--text) !important;
+}
+[data-theme="dark"] .col-md-3.bg-dark,
+[data-theme="dark"] .col-lg-2.bg-dark {
+  background-color: #0f172a !important;
+}
+[data-theme="dark"] .col-md-3.bg-light,
+[data-theme="dark"] .col-lg-2.bg-light {
+  background-color: #1e293b !important;
+  color: var(--text) !important;
+}
+[data-theme="dark"] .sidebar .nav-link {
+  color: var(--text) !important;
+}
+[data-theme="dark"] .sidebar .nav-link:hover {
+  background-color: rgba(255,255,255,0.1) !important;
+  color: #fff !important;
+}
+[data-theme="dark"] .sidebar .nav-link.active {
+  background-color: #2563eb !important;
+  color: #fff !important;
+}
+[data-theme="dark"] .sidebar h5,
+[data-theme="dark"] .sidebar p {
+  color: var(--text-muted) !important;
+}
+
+/* ---- All cards & panels ---- */
+[data-theme="dark"] .card {
+  background-color: var(--surface) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+[data-theme="dark"] .card-header {
+  background-color: rgba(255,255,255,0.05) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+[data-theme="dark"] .card-header.bg-primary { background-color: #1d4ed8 !important; }
+[data-theme="dark"] .card-header.bg-success { background-color: #15803d !important; }
+[data-theme="dark"] .card-header.bg-danger  { background-color: #b91c1c !important; }
+[data-theme="dark"] .card-header.bg-warning { background-color: #b45309 !important; }
+[data-theme="dark"] .card-header.bg-info    { background-color: #0369a1 !important; }
+[data-theme="dark"] .card-body {
+  background-color: var(--surface) !important;
+  color: var(--text) !important;
+}
+[data-theme="dark"] .card .card-title { color: #60a5fa !important; }
+[data-theme="dark"] .card .card-text  { color: var(--text) !important; }
+[data-theme="dark"] .card h5,
+[data-theme="dark"] .card h6 { color: var(--text) !important; }
+[data-theme="dark"] .card small,
+[data-theme="dark"] .card .text-muted { color: var(--text-muted) !important; }
+[data-theme="dark"] .card strong,
+[data-theme="dark"] .card b { color: var(--text) !important; }
+
+/* bg-primary card (CTA sections) */
+[data-theme="dark"] .card.bg-primary {
+  background-color: #1e3a8a !important;
+}
+
+/* ---- Stat/number cards ---- */
+[data-theme="dark"] .card h2,
+[data-theme="dark"] .card h3 {
+  color: var(--text) !important;
+}
+
+/* ---- Tables ---- */
+[data-theme="dark"] .table {
+  color: var(--text) !important;
+  --bs-table-bg: transparent;
+  --bs-table-border-color: var(--border);
+}
+[data-theme="dark"] .table thead th {
+  background-color: rgba(255,255,255,0.05) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+[data-theme="dark"] .table tbody td {
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+[data-theme="dark"] .table-striped > tbody > tr:nth-of-type(odd) > * {
+  background-color: rgba(255,255,255,0.03) !important;
+  color: var(--text) !important;
+}
+[data-theme="dark"] .table-hover > tbody > tr:hover > * {
+  background-color: rgba(255,255,255,0.07) !important;
+  color: var(--text) !important;
+}
+[data-theme="dark"] .table-light {
+  --bs-table-bg: rgba(255,255,255,0.03);
+  --bs-table-color: var(--text);
+}
+[data-theme="dark"] .table-responsive {
+  border-color: var(--border) !important;
+}
+
+/* ---- Forms ---- */
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select,
+[data-theme="dark"] textarea {
+  background-color: var(--surface) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+[data-theme="dark"] .form-control:focus,
+[data-theme="dark"] .form-select:focus {
+  background-color: var(--surface) !important;
+  border-color: #2563eb !important;
+  color: var(--text) !important;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.25) !important;
+}
+[data-theme="dark"] .form-control::placeholder { color: var(--text-muted) !important; }
+[data-theme="dark"] .form-label { color: var(--text) !important; }
+[data-theme="dark"] .form-text  { color: var(--text-muted) !important; }
+[data-theme="dark"] select option {
+  background-color: var(--surface);
+  color: var(--text);
+}
+[data-theme="dark"] .input-group-text {
+  background-color: var(--surface) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+
+/* ---- Headings & general text ---- */
+[data-theme="dark"] h1:not([class*="text-"]),
+[data-theme="dark"] h2:not([class*="text-"]),
+[data-theme="dark"] h3:not([class*="text-"]),
+[data-theme="dark"] h4:not([class*="text-"]),
+[data-theme="dark"] h5:not([class*="text-"]),
+[data-theme="dark"] h6:not([class*="text-"]) {
+  color: var(--text) !important;
+}
+[data-theme="dark"] p:not([class*="text-"]) { color: var(--text) !important; }
+[data-theme="dark"] label:not([class*="text-"]) { color: var(--text) !important; }
+[data-theme="dark"] strong, [data-theme="dark"] b { color: var(--text) !important; }
+[data-theme="dark"] small:not([class*="text-"]) { color: var(--text-muted) !important; }
+[data-theme="dark"] li:not([class*="text-"]) { color: var(--text) !important; }
+[data-theme="dark"] span:not([class*="text-"]):not(.badge):not(.navbar-toggler-icon) {
+  color: inherit;
+}
+
+/* ---- Badges ---- */
+[data-theme="dark"] .badge.bg-secondary { background-color: #475569 !important; }
+[data-theme="dark"] .badge.bg-light { background-color: #334155 !important; color: var(--text) !important; }
+
+/* ---- Alerts ---- */
+[data-theme="dark"] .alert-warning {
+  background-color: rgba(217,119,6,0.2) !important;
+  border-color: #d97706 !important;
+  color: #fcd34d !important;
+}
+[data-theme="dark"] .alert-info {
+  background-color: rgba(37,99,235,0.2) !important;
+  border-color: #2563eb !important;
+  color: #93c5fd !important;
+}
+[data-theme="dark"] .alert-success {
+  background-color: rgba(22,163,74,0.2) !important;
+  border-color: #16a34a !important;
+  color: #86efac !important;
+}
+[data-theme="dark"] .alert-danger {
+  background-color: rgba(220,38,38,0.2) !important;
+  border-color: #dc2626 !important;
+  color: #fca5a5 !important;
+}
+
+/* ---- Borders & dividers ---- */
+[data-theme="dark"] .border,
+[data-theme="dark"] .border-top,
+[data-theme="dark"] .border-bottom,
+[data-theme="dark"] .border-start,
+[data-theme="dark"] .border-end {
+  border-color: var(--border) !important;
+}
+[data-theme="dark"] hr { border-color: var(--border) !important; }
+
+/* ---- Buttons ---- */
+[data-theme="dark"] .btn-outline-secondary {
+  color: var(--text-muted) !important;
+  border-color: var(--border) !important;
+}
+[data-theme="dark"] .btn-outline-secondary:hover {
+  background-color: var(--border) !important;
+  color: var(--text) !important;
+}
+[data-theme="dark"] .btn-light {
+  background-color: #334155 !important;
+  border-color: #475569 !important;
+  color: var(--text) !important;
+}
+[data-theme="dark"] .btn-outline-dark {
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+/* ---- Modals ---- */
+[data-theme="dark"] .modal-content {
+  background-color: var(--surface) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+[data-theme="dark"] .modal-header,
+[data-theme="dark"] .modal-footer {
+  border-color: var(--border) !important;
+}
+
+/* ---- Pagination ---- */
+[data-theme="dark"] .page-link {
+  background-color: var(--surface) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+[data-theme="dark"] .page-item.active .page-link {
+  background-color: #2563eb !important;
+  border-color: #2563eb !important;
+  color: #fff !important;
+}
+
+/* ---- container-fluid pages (dashboard layout) ---- */
+[data-theme="dark"] .container-fluid { background-color: var(--bg) !important; }
+[data-theme="dark"] .row { background-color: transparent; }
+
+/* ---- Links ---- */
+[data-theme="dark"] a:not(.btn):not(.nav-link):not(.navbar-brand):not(.footer-link-nav) {
+  color: #60a5fa;
+}
+[data-theme="dark"] a:not(.btn):not(.nav-link):not(.navbar-brand):not(.footer-link-nav):hover {
+  color: #93c5fd;
+}
+
+/* ---- Status badges common in job tracker ---- */
+[data-theme="dark"] .badge.bg-warning { color: #1e293b !important; }
+
+/* ---- Container content text ---- */
+[data-theme="dark"] .container h3 i,
+[data-theme="dark"] .container h4 i { color: #60a5fa !important; }
+
+/* Force white on elements that stay white regardless of theme */
+.text-white { color: #ffffff !important; }
+[data-theme="dark"] .text-white { color: #ffffff !important; }

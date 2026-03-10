@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Dark Mode - Job Tracker</title>
+    <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>🌓 Dark Mode Test Page</h1>
+        
+        <div class="card mb-4">
+            <div class="card-body">
+                <h3>Toggle Dark Mode:</h3>
+                <button id="darkModeToggle" class="btn btn-primary">
+                    🌙 Switch to Dark Mode
+                </button>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card mb-3">
+                    <div class="card-header bg-primary text-white">
+                        Test Card 1
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Sample Card Title</h5>
+                        <p class="card-text">This card should change colors in dark mode.</p>
+                        <button class="btn btn-success">Success Button</button>
+                        <button class="btn btn-danger">Danger Button</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card mb-3">
+                    <div class="card-header bg-secondary text-white">
+                        Test Card 2
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Form Elements</h5>
+                        <form>
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" placeholder="Enter email">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Password</label>
+                                <input type="password" class="form-control" placeholder="Password">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Submit</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mb-3">
+            <div class="card-body">
+                <h3>Table Test</h3>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Column 1</th>
+                            <th>Column 2</th>
+                            <th>Column 3</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Data 1</td>
+                            <td>Data 2</td>
+                            <td>Data 3</td>
+                        </tr>
+                        <tr>
+                            <td>Data 4</td>
+                            <td>Data 5</td>
+                            <td>Data 6</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="alert alert-info">
+            <strong>Info:</strong> If dark mode works, this page should switch between light and dark themes smoothly.
+        </div>
+        
+        <div class="alert alert-success">
+            <strong>Success:</strong> All elements should be readable in both modes.
+        </div>
+    </div>
+
+    <script>
+        const toggle = document.getElementById('darkModeToggle');
+        const html = document.documentElement;
+        
+        // Load saved theme
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', currentTheme);
+        updateButton(currentTheme);
+        
+        toggle.addEventListener('click', () => {
+            const newTheme = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateButton(newTheme);
+        });
+        
+        function updateButton(theme) {
+            toggle.textContent = theme === 'dark' ? '☀️ Switch to Light Mode' : '🌙 Switch to Dark Mode';
+        }
+    </script>
+</body>
+</html>

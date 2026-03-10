@@ -1,0 +1,36 @@
+# Job Tracker - Root .htaccess
+RewriteEngine On
+RewriteBase "/projects/job tracker/"
+
+# Redirect root to home page
+RewriteRule ^$ public/index.php [L]
+
+# Public pages
+RewriteRule ^index\.php$ public/index.php [L]
+RewriteRule ^home\.php$ public/home.php [L]
+RewriteRule ^login\.php$ public/login.php [L]
+RewriteRule ^register\.php$ public/register.php [L]
+RewriteRule ^logout\.php$ public/logout.php [L]
+
+# User pages
+RewriteRule ^user_dashboard\.php$ user/user_dashboard.php [L]
+RewriteRule ^apply_job\.php(.*)$ user/apply_job.php$1 [L,QSA]
+RewriteRule ^view_application\.php(.*)$ user/view_application.php$1 [L,QSA]
+RewriteRule ^view_job\.php(.*)$ user/view_job.php$1 [L,QSA]
+RewriteRule ^edit_application\.php(.*)$ user/edit_application.php$1 [L,QSA]
+RewriteRule ^delete_application\.php(.*)$ user/delete_application.php$1 [L,QSA]
+RewriteRule ^job_details\.php(.*)$ user/job_details.php$1 [L,QSA]
+
+# Admin pages
+RewriteRule ^admin_dashboard\.php$ admin_pages/admin_dashboard.php [L]
+RewriteRule ^admin_manage_jobs\.php$ admin_pages/admin_manage_jobs.php [L]
+RewriteRule ^admin_manage_applications\.php$ admin_pages/admin_manage_applications.php [L]
+RewriteRule ^admin_add_job\.php$ admin_pages/admin_add_job.php [L]
+RewriteRule ^admin_edit_job\.php(.*)$ admin_pages/admin_edit_job.php$1 [L,QSA]
+RewriteRule ^admin_users\.php$ admin_pages/admin_users.php [L]
+RewriteRule ^admin_analytics\.php$ admin_pages/admin_analytics.php [L]
+RewriteRule ^admin_view_application\.php(.*)$ admin_pages/admin_view_application.php$1 [L,QSA]
+RewriteRule ^admin_user_details\.php(.*)$ admin_pages/admin_user_details.php$1 [L,QSA]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
